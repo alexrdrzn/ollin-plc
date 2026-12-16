@@ -1,0 +1,46 @@
+# Placa de desarrollo para Fase 0 y MVP:
+# ESP32-S3-DevKitC-1 + módulo W5500 + pulsadores y LEDs en protoboard.
+schema: ollin-device/1.0
+kind: cpu
+id: oubliq.devkit-s3
+version: 0.1.0
+vendor: Oubliq
+vendor_id: 0x0001
+product_id: 0x0001
+name: "DevKit S3 (ESP32-S3-DevKitC-1 + W5500)"
+description: "CPU de desarrollo sin bus de expansión. E/S en protoboard."
+runtime:
+  engine: wasm
+  target: esp32s3
+  abi: ">=1.0 <2.0"
+resources:
+  areas: { I: 128, Q: 128, M: 2048 }
+  program_kb: 128
+  data_kb: 32
+  retain_bytes: 256
+  min_cycle_ms: 1
+  max_tasks: 2
+capabilities:
+  languages: [st, ld, fbd, sfc]
+  float64: soft
+interfaces:
+  - { type: ethernet, protocols: [ollin-link] }
+  - { type: wifi, protocols: [ollin-link] }
+  - { type: usb, protocols: [ollin-link] }
+integrated_io:
+  - group: DI
+    kind: digital_in
+    channels: 4
+    data_type: BOOL
+    area: I
+    default_address: I0.0
+    electrical: "3.3 V, pulsador a GND con pull-up interno"
+    pins: [GPIO4, GPIO5, GPIO6, GPIO7]
+  - group: DO
+    kind: digital_out
+    channels: 4
+    data_type: BOOL
+    area: Q
+    default_address: Q0.0
+    electrical: "3.3 V, LED con resistencia"
+    pins: [GPIO15, GPIO16, GPIO17, GPIO18]
