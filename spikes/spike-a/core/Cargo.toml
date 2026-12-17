@@ -1,0 +1,15 @@
+[package]
+name = "spike-a-core"
+version = "0.1.0"
+edition = "2021"
+license = "MIT OR Apache-2.0"
+description = "Spike A: program loader and executor shared by the host checker and the ESP32-S3 firmware"
+publish = false
+
+[dependencies]
+spike-a-gen = { path = "../gen" }
+wasmi = { version = "2.0.6", default-features = false, features = ["std", "validate", "auto-dispatch", "stable"] }
+
+[build-dependencies]
+spike-a-gen = { path = "../gen" }
+wat = "1.264"

@@ -1,0 +1,9 @@
+[package]
+name = "spike-a-gen"
+version = "0.1.0"
+edition = "2021"
+license = "MIT OR Apache-2.0"
+description = "Spike A: generates the P1–P4 test programs as WAT and equivalent native Rust"
+publish = false
+
+[dependencies]

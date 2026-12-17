@@ -5,7 +5,7 @@ Hardware y firmware de los PLC Oubliq: firmware para ESP32-S3 que aloja Ollin Ru
 - **Prueba A (runtime WASM en ESP32-S3):** [docs/spikes/spike-a-wasm-esp32s3.md](docs/spikes/spike-a-wasm-esp32s3.md)
 - **Descriptor de la placa de desarrollo:** [devices/oubliq/devkit-s3.yaml](devices/oubliq/devkit-s3.yaml)
 
-**Estado:** Fase 0. Siguiente paso: firmware de la Prueba A.
+**Estado:** Fase 0. Firmware de la Prueba A listo para ejecutarse en la placa ([`spikes/spike-a/`](spikes/spike-a/)); faltan las mediciones.
 
 Forma parte del ecosistema **Ollin**. La arquitectura, el roadmap y las especificaciones compartidas están en [`ollin`](https://github.com/alexrdrzn/ollin).
 

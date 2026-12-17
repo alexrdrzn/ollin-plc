@@ -1,0 +1,33 @@
+[package]
+name = "spike-a-fw"
+version = "0.1.0"
+edition = "2021"
+license = "MIT OR Apache-2.0"
+description = "Spike A: wasmi on ESP32-S3 (cycle time, jitter, memory)"
+publish = false
+
+[[bin]]
+name = "spike-a-fw"
+harness = false
+
+[profile.release]
+# Measured code: optimise for speed (wasmi needs it to use tail-call dispatch).
+opt-level = 3
+debug = true
+codegen-units = 1
+
+[profile.dev]
+debug = true
+opt-level = "z"
+
+[dependencies]
+anyhow = "1"
+log = "0.4"
+esp-idf-svc = "0.54.2"
+spike-a-core = { path = "../core" }
+
+[build-dependencies]
+embuild = "0.33"
+
+[lints.rust]
+unexpected_cfgs = { level = "warn", check-cfg = ["cfg(spike_qemu)"] }

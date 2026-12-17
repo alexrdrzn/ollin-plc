@@ -1,0 +1,4 @@
+# Only for running the firmware in Espressif QEMU (see the Spike A doc, 9.8).
+# QEMU emulates quad PSRAM, not octal.
+CONFIG_SPIRAM_MODE_QUAD=y
+CONFIG_SPIRAM_MODE_OCT=n
